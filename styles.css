@@ -1,0 +1,360 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ffb3ba 0%, #ffc8d8 50%, #ffffff 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+}
+
+.language-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #ff4757 0%, #ff6b7a 100%);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 71, 87, 0.3);
+    transition: all 0.3s ease;
+    z-index: 2000;
+    font-size: 14px;
+}
+
+.language-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 20px rgba(255, 71, 87, 0.4);
+}
+
+.language-toggle:active {
+    transform: scale(0.95);
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+}
+
+.proposal-card {
+    background: white;
+    border-radius: 20px;
+    padding: 60px 40px;
+    box-shadow: 0 10px 40px rgba(255, 182, 193, 0.3);
+    text-align: center;
+    animation: slideIn 0.8s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.proposal-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-150px) translateX(var(--tx)) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.heart-float {
+    position: fixed;
+    font-size: 40px;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.question {
+    font-size: 32px;
+    color: #ff4757;
+    margin-bottom: 50px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.subtext {
+    font-size: 18px;
+    color: #ff6b7a;
+    margin-bottom: 40px;
+    font-style: italic;
+    opacity: 0.9;
+}
+
+.button-container {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 15px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-yes {
+    background: linear-gradient(135deg, #ff4757 0%, #ff6b7a 100%);
+    color: white;
+}
+
+.btn-yes:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 20px rgba(255, 71, 87, 0.4);
+}
+
+.btn-yes:active {
+    transform: scale(0.95);
+}
+
+.btn-no {
+    background: linear-gradient(135deg, #ffc8d8 0%, #ffb3ba 100%);
+    color: #ff4757;
+    position: relative;
+}
+
+.btn-no:hover {
+    transform: translateX(100px);
+}
+
+.btn-restart {
+    background: linear-gradient(135deg, #ff4757 0%, #ff6b7a 100%);
+    color: white;
+    margin-top: 20px;
+}
+
+.btn-restart:hover {
+    transform: scale(1.05);
+}
+
+/* Confirmation Card Styles - Light Blue and Yellow Theme */
+.confirmation-card {
+    background: white;
+    border-radius: 20px;
+    padding: 60px 40px;
+    box-shadow: 0 10px 40px rgba(135, 206, 250, 0.3);
+    text-align: center;
+    animation: slideIn 0.8s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.confirmation-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.question-blue {
+    font-size: 32px;
+    color: #4a90e2;
+    margin-bottom: 50px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 2;
+}
+
+.btn-yes-blue {
+    background: linear-gradient(135deg, #4a90e2 0%, #5ba3f5 100%);
+    color: white;
+}
+
+.btn-yes-blue:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 20px rgba(74, 144, 226, 0.4);
+}
+
+.btn-yes-blue:active {
+    transform: scale(0.95);
+}
+
+.btn-no-blue {
+    background: linear-gradient(135deg, #ffd700 0%, #ffeb3b 100%);
+    color: #4a90e2;
+    position: relative;
+}
+
+.btn-no-blue:hover {
+    transform: translateX(100px);
+}
+
+.celebration {
+    background: white;
+    border-radius: 20px;
+    padding: 60px 40px;
+    box-shadow: 0 10px 40px rgba(255, 182, 193, 0.3);
+    text-align: center;
+    animation: popIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    position: relative;
+    overflow: hidden;
+}
+
+.celebration::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 182, 193, 0.2) 0%, transparent 70%);
+    animation: pulse 1.5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.5;
+    }
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.celebration h2 {
+    font-size: 36px;
+    color: #ff4757;
+    margin-bottom: 20px;
+    animation: bounce 0.8s ease-out;
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes bounce {
+    0% {
+        transform: scale(0) rotateX(90deg);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.celebration p {
+    font-size: 24px;
+    color: #ffb3ba;
+    margin-bottom: 30px;
+    animation: fadeInUp 1s ease-out 0.2s both;
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Floating hearts animation */
+@keyframes floatHearts {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+body::before {
+    content: '💕';
+    position: fixed;
+    font-size: 30px;
+    pointer-events: none;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    .proposal-card,
+    .celebration {
+        padding: 40px 20px;
+    }
+
+    .question {
+        font-size: 24px;
+        margin-bottom: 40px;
+    }
+
+    .btn {
+        padding: 12px 30px;
+        font-size: 16px;
+    }
+
+    .button-container {
+        gap: 20px;
+    }
+
+    .celebration h2 {
+        font-size: 28px;
+    }
+
+    .celebration p {
+        font-size: 20px;
+    }
+}

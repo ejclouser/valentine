@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <button class="language-toggle" id="langToggle" onclick="toggleLanguage()">🌐 ES</button>
+    <div class="container">
+        <div class="proposal-card">
+            <h1 class="question" data-en="❤️ Gigi my love, will you make me the happiest in the world and be my valentine? ❤️" data-es="❤️ Gigi mi amor, ¿me harías el más feliz del mundo y serías mi valentina? ❤️">❤️ Gigi my love, will you make me the happiest in the world and be my valentine? ❤️</h1>
+            <p class="subtext" data-en="I will die if you say no" data-es="Me moriré si dices que no">I will die if you say no</p>
+            
+            <div class="button-container">
+                <button class="btn btn-yes" onclick="goToConfirmation()" data-en="Yes" data-es="Sí">Yes</button>
+                <button class="btn btn-no" id="noBtn" onmousemove="checkDistance(event)" onclick="moveButton()" data-en="No" data-es="No">No</button>
+            </div>
+        </div>
+
+        <div class="confirmation-card" id="confirmationCard" style="display: none;">
+            <h1 class="question-blue" data-en="💙 Wait actually? Are you sure Antonella? 💙" data-es="💙 ¿Espera, en realidad? ¿Estás segura Antonella? 💙">💙 Wait actually? Are you sure Antonella? 💙</h1>
+            
+            <div class="button-container">
+                <button class="btn btn-yes-blue" onclick="handleYes()" data-en="Yes, of course" data-es="Sí, por supuesto">Yes, of course</button>
+                <button class="btn btn-no-blue" id="jkBtn" onmousemove="checkDistanceJK(event)" onclick="moveButtonJK()" data-en="Just Kidding" data-es="Solo Bromeando">Just Kidding</button>
+            </div>
+        </div>
+
+        <div class="celebration" id="celebration" style="display: none;">
+            <h2 data-en="🎉 Yes!!!!!! Best day of my life, I love you and I knew you loved me too!!! 🎉" data-es="🎉 ¡Sí!!!!!! Mejor día de mi vida, ¡te amo y sabía que tú también me amabas!!! 🎉">🎉 Yes!!!!!! Best day of my life, I love you and I knew you loved me too!!! 🎉</h2>
+            <p data-en="I love you more than anything, Baby! 💕" data-es="¡Te amo más que a nada, Cariño! 💕">I love you more than anything, Baby! 💕</p>
+            <button class="btn btn-restart" onclick="location.reload()" data-en="Ask Again" data-es="Preguntar de Nuevo">Ask Again</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
